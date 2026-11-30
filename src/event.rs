@@ -5,7 +5,7 @@ use crossterm::event::{self, Event as CrosstermEvent, KeyEvent};
 
 pub enum Event {
     Key(KeyEvent),
-    Resize(u16, u16), 
+    //Resize(u16, u16),
     Tick,
 }
 
@@ -20,7 +20,7 @@ impl EventHandler {
         if event::poll(Duration::from_millis(250))? {
             match event::read()? {
                 CrosstermEvent::Key(key) => Ok(Event::Key(key)),
-                CrosstermEvent::Resize(w, h) => Ok(Event::Resize(w, h)),
+                //  CrosstermEvent::Resize(w, h) => Ok(Event::Resize(w, h)),
                 _ => Ok(Event::Tick),
             }
         } else {
